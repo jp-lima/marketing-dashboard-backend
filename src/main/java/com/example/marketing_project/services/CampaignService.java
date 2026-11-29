@@ -58,8 +58,8 @@ public class CampaignService {
         return campaignMapper.toResponseDTO(savedCampaign);
     }
 
-    public List<CampaignResponseDTO> findAllCampaigns() {
-        return campaignRepository.findAll()
+    public List<CampaignResponseDTO> findAllCampaigns(UUID userId) {
+        return campaignRepository.findByUserId(userId)
                 .stream()
                 .map(campaignMapper::toResponseDTO)
                 .toList();

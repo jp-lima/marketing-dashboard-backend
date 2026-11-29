@@ -42,9 +42,10 @@ public class CampaignController {
     }
 
     @GetMapping("")
-    @Operation(summary = "Buscar todas as campanhas")
-    public ResponseEntity<List<CampaignResponseDTO>> getAllCampaign() {
-        return ResponseEntity.ok(campaignService.findAllCampaigns());
+    @Operation(summary = "Buscar todas as campanhas do usuário autenticado")
+    public ResponseEntity<List<CampaignResponseDTO>> getAllCampaign(Authentication authentication) {
+        UUID userId = UUID.fromString(authentication.getName());
+        return ResponseEntity.ok(campaignService.findAllCampaigns(userId));
     }
 
     @GetMapping("/{id}")
